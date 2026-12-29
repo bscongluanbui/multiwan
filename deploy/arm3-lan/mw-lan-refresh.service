@@ -1,0 +1,7 @@
+[Unit]
+Description=Refresh isolated route for WAN 01
+After=mw-lan.service
+Requisite=mw-lan.service
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/mw-lan-route refresh

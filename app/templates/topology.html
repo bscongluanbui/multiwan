@@ -1,0 +1,40 @@
+<div id="topology" hidden>
+<section class="panel">
+<div class="bar"><h2>Cấu hình mạng</h2><span class="tag">CHỈ MÔ PHỎNG</span></div>
+<p id="topOrigin"></p><p id="topHost"></p>
+<details><summary>Nhập danh sách card từ máy Linux</summary>
+<p>Chạy trên host qua SSH: <code>python3 -B scripts/network_inventory.py &gt; nic.json</code>. Tải tệp về máy rồi chọn bên dưới. Không dùng thông tin mạng trong container.</p>
+<label>Tệp NIC đã ẩn địa chỉ<input id="topFile" type="file" accept=".json"></label>
+<button id="topExample">Dùng dữ liệu mẫu</button></details>
+<div class="table-responsive mt-3"><table><thead><tr><th>Card</th><th>Loại</th><th>Driver</th><th>Link</th><th>Mbps</th><th>Đường hiện tại</th></tr></thead><tbody id="topNics"></tbody></table></div>
+</section>
+<section class="panel">
+<form id="topForm">
+<button type="button" id="topBox">Mẫu 2 LAN · USB quản trị, Ethernet WAN</button>
+<p class="mb-3">LAN4 Routing → USB-LAN quản trị · LAN1 Bridge → Ethernet tích hợp cho PPPoE. Kiểm tra vai trò trên modem trước khi cắm.</p>
+<div class="grid">
+<label>Mô hình kết nối<select id="topMode">
+<option value="wifi">Wi-Fi quản trị + LAN PPPoE</option>
+<option value="dual">Hai cổng Ethernet</option>
+<option value="vlan">Một LAN · VLAN trunk</option>
+<option value="shared">Một LAN · PPPoE passthrough</option>
+</select></label>
+<label>Quản trị<select id="topMgmt" required></select></label>
+<label>WAN PPPoE<select id="topWan" required></select></label>
+</div>
+<p id="topHelp"></p>
+<div class="grid mt-3">
+<label>IPv4 quản trị<select id="topAddress"><option value="dhcp">DHCP</option><option value="dhcp_static">DHCP + IP tĩnh phụ</option><option value="static">Chỉ IP tĩnh</option></select></label>
+<label id="topCidrField">IP tĩnh / CIDR<input id="topCidr" placeholder="Nhập IP chưa sử dụng, kèm /24" maxlength="18"></label>
+<label id="topBridgeField">VLAN trên cổng Bridge<select id="topBridge"><option value="unknown">Chưa xác minh</option><option value="modem">Modem xử lý · host untagged</option><option value="host">Host gắn tag VLAN</option></select></label>
+<label id="topServiceField">VLAN ID tại host<input id="topService" type="number" min="1" max="4094"></label></div>
+<label class="mb-3"><input type="checkbox" id="topConsole"> Đã có console dự phòng</label>
+<div class="grid" id="topTags" hidden>
+<label>VLAN quản trị<input id="topMvid" type="number" min="1" max="4094" required></label>
+<label>VLAN WAN<input id="topWvid" type="number" min="1" max="4094" required></label></div>
+<label id="topAck" class="my-3" hidden><input type="checkbox" id="topConfirmed"> <span id="topAckText"></span></label>
+<div class="bar mt-3"><button type="button" id="topCheck">Kiểm tra cấu hình</button><button class="primary" id="topSave" disabled>Lưu bản mô phỏng</button><button id="topUndo" type="button" disabled>Hoàn tác lần lưu</button></div>
+</form>
+<div id="topReview" class="mt-3" role="status"></div>
+<p>Không thay đổi đường SSH, route, VLAN hay cổng web. Không tự kết nối PPPoE. Hoàn tác chỉ khôi phục cấu hình mạng trong ứng dụng.</p>
+</section></div>

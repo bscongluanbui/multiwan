@@ -1,0 +1,21 @@
+#!/bin/sh
+set -eu
+uid=$(id -u proxy)
+test "$uid" -ne 0
+if [ "$1" = stop ]; then
+ ip -4 rule del pref 15001 uidrange "$uid-$uid" table 31001 || :
+ ip -6 rule del pref 15001 uidrange "$uid-$uid" unreachable || :
+ ip -4 route flush table 31001 || :
+ exit 0
+fi
+if [ "$1" = start ]; then
+ ip -4 route replace unreachable default metric 500 table 31001
+ ip -4 route replace throw 192.168.0.0/16 table 31001
+ ip -4 rule add pref 15001 uidrange "$uid-$uid" table 31001
+ ip -6 rule add pref 15001 uidrange "$uid-$uid" unreachable
+fi
+if nmcli -t -f NAME,DEVICE con show --active | grep -Fxq 'mw-first:ppp0' && ip -4 addr show dev ppp0 | grep -q 'inet '; then
+ ip -4 route replace default dev ppp0 metric 10 table 31001
+else
+ ip -4 route del default dev ppp0 metric 10 table 31001 2>/dev/null || :
+fi

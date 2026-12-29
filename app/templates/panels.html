@@ -1,0 +1,31 @@
+<style>
+[hidden]{display:none!important}nav{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:26px}nav button{background:transparent;border-color:transparent}nav .active{background:white;border-color:#ced9e4;color:#09645f}#login{max-width:425px;margin:8vh auto;padding:28px}
+label{display:block;font-weight:550;color:#354862;font-size:14px}input:not([type=checkbox]),select{display:block;padding:9px;border:1px solid #ced9e4;border-radius:7px;margin:6px 0 14px;width:100%;background:white;color:#11253d}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,205px),1fr));gap:10px 16px}.panel{padding:22px}.panel h2{padding:0 0 16px}
+#notice{position:sticky;top:6px;z-index:2;background:#fff5d9;border-radius:8px;padding:12px;margin-bottom:15px}#notice:empty{display:none}
+#lines fieldset{border-top:1px solid #dae3ed;margin:18px 0;padding-top:16px}summary{font-weight:600;color:#09645f;margin:18px 0}
+#accountList div{padding:10px 0;border-bottom:1px solid #ddd}#identity{margin-left:auto}#login h1{font-size:25px}#login p{margin:10px 0 22px}
+</style>
+<main class="wrap"><div id="notice" role="status"></div>
+<section id="login" hidden><h1 id="welcome">Đăng nhập</h1><p id="hint"></p>
+<form id="signin"><label id="tokenLabel" hidden>Mã thiết lập · xem README → Lần chạy đầu<input id="setupToken" type="password" autocomplete="off"></label><label>Tài khoản<input id="name" autocomplete="username" required pattern="[a-zA-Z0-9_.\-]{3,32}"></label>
+<label>Mật khẩu<input type="password" id="password" minlength="12" maxlength="128" required autocomplete="current-password"></label>
+<button class="primary w-100" id="enter">Đăng nhập</button></form></section>
+<div id="workspace" hidden>
+<nav><button data-tab="home" class="active">Tổng quan</button><button data-tab="topology" class="admin">Cấu hình mạng</button><button data-tab="network" class="admin">WAN &amp; IPv4/IPv6</button><button data-tab="policies" class="admin">PPPoE / Proxy</button><button data-tab="pool">IPv6 Manager</button><button data-tab="monitor">Giám sát</button><button data-tab="logs" class="admin">Nhật ký</button><button data-tab="system" class="admin">Cài đặt</button><button data-tab="accounts" class="admin">Tài khoản</button><button data-tab="copies" class="admin">Sao lưu</button><button id="theme">Sáng / Tối</button><button id="changePass">Đổi mật khẩu</button><button id="identity">Đăng xuất</button></nav>
+<dialog id="passModal"><form id="passForm"><label>Mật khẩu hiện tại<input required type="password" autocomplete="current-password" id="oldPass"></label><label>Mật khẩu mới (12–128 ký tự)<input type="password" required minlength="12" maxlength="128" autocomplete="new-password" id="replacement"></label><div class="bar"><button type="button" id="closePass">Hủy</button><button class="primary">Đổi và đăng nhập lại</button></div><p id="passError" role="alert"></p></form></dialog>
+<div id="network" hidden><section class="panel"><h2>Hồ sơ WAN · IPv4 và IPv6</h2>
+<p>Chỉ dùng địa chỉ ví dụ, không nhập mật khẩu ISP. IPv4: 192.0.2.x, 198.51.100.x hoặc 203.0.113.x. IPv6: 2001:db8::/32, prefix /48–/64. Bật IPv6 trong Cài đặt trước khi chọn Dual.</p>
+<form id="profiles"><div id="lines"></div><button class="primary">Lưu hồ sơ</button></form></section></div>
+<div id="system" hidden><section class="panel"><h2>Cấu hình hệ thống</h2><form id="preferences"><div class="grid">
+<label>Tên bảng điều khiển<input id="title" required maxlength="36"></label><label>Chu kỳ làm mới (5–60 giây)<input id="interval" required type="number" min="5" max="60"></label></div>
+<label class="mb-3"><input type="checkbox" id="ipv6"> Cho phép hồ sơ IPv6 mô phỏng</label><button class="primary">Lưu cài đặt</button></form></section></div>
+<div id="accounts" hidden><section class="panel"><h2>Người dùng bảng điều khiển</h2><form id="userForm"><div class="grid">
+<label>Tên đăng nhập<input id="newName" required minlength="3" maxlength="32"></label><label>Mật khẩu mới<input id="newPass" type="password" autocomplete="new-password" required minlength="12" maxlength="128"></label>
+<label>Quyền<select id="role"><option value="viewer">Chỉ xem</option><option value="operator">Vận hành</option><option value="admin">Quản trị</option></select></label></div>
+<button class="primary">Thêm tài khoản</button></form><div id="accountList"></div><h2 class="mt-4">Phiên đăng nhập</h2><div id="sessions"></div></section></div>
+<div id="copies" hidden><section class="panel"><h2>Sao lưu cấu hình</h2><p class="mb-3">JSON gồm cài đặt, WAN, cổng và hồ sơ IP. Không chứa tài khoản đăng nhập, mật khẩu hay lịch sử tác vụ.</p>
+<button class="primary" id="download">Tải bản sao JSON</button> <button id="csv">Xuất cổng CSV</button><hr><label>Khôi phục từ tệp JSON<input type="file" id="file" accept=".json"></label>
+<button id="restore">Kiểm tra và khôi phục</button><hr><h2>Lịch sử bản sao</h2><p>Tự lưu mỗi ngày khi web hoạt động và trước khi khôi phục. Giữ 10 bản gần nhất. Khôi phục sẽ xóa mật khẩu mẫu, cần nhập lại.</p><button id="archive">Lưu ngay</button><div id="archives"></div></section></div>
+{% include 'topology.html' %}{% include 'lab.html' %}<div id="home">
+

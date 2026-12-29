@@ -1,0 +1,20 @@
+#!/usr/bin/python3 -I
+"""Send one IPv6 router solicitation on the specified existing PPP link only."""
+import socket
+import sys
+
+def solicit(number, index):
+    if not 0 <= number < 64 or index <= 0:
+        raise ValueError("Invalid PPP interface")
+    dev = f"ppp{number}"
+    if socket.if_nametoindex(dev) != index:
+        raise RuntimeError("PPP changed")
+    with socket.socket(socket.AF_INET6, socket.SOCK_RAW, socket.IPPROTO_ICMPV6) as sock:
+        sock.settimeout(2)
+        sock.setsockopt(socket.SOL_SOCKET, socket.SO_BINDTODEVICE, dev.encode()+bytes(1))
+        sock.setsockopt(socket.IPPROTO_IPV6, socket.IPV6_MULTICAST_IF, index)
+        sock.setsockopt(socket.IPPROTO_IPV6, socket.IPV6_MULTICAST_HOPS, 255)
+        sock.sendto(bytes([133])+bytes(7), ("ff02::2", 0, 0, index))
+
+if __name__ == "__main__":
+    solicit(int(sys.argv[1]), int(sys.argv[2]))

@@ -1,0 +1,9 @@
+[Unit]
+Description=Prepare MultiWAN parent MAC for %i
+[Service]
+Type=oneshot
+TimeoutStartSec=40
+UMask=0077
+Environment=LC_ALL=C
+WorkingDirectory=%h/.local/share/multiwan-lab
+ExecStart=%h/.local/share/multiwan-lab/env-arm3/bin/python -B native_line.py mac %i

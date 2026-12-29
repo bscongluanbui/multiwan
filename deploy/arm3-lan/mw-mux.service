@@ -1,0 +1,11 @@
+[Unit]
+Description=MultiWAN automatic LAN HTTP and SOCKS5
+[Service]
+WorkingDirectory=%h/.local/share/multiwan-lab
+ExecStart=%h/.local/share/multiwan-lab/env-arm3/bin/python -B native_mux.py
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=yes
+LimitNOFILE=16384
+[Install]
+WantedBy=default.target

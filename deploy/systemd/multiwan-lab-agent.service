@@ -1,0 +1,17 @@
+[Unit]
+Description=MultiWAN simulation agent (no WAN access)
+
+[Service]
+WorkingDirectory=%h/.local/share/multiwan-lab/current
+Environment=MULTIWAN_MODE=demo
+Environment=MULTIWAN_SOCKET=%t/multiwan-lab/agent.sock
+RuntimeDirectory=multiwan-lab
+RuntimeDirectoryMode=0700
+UMask=0077
+ExecStart=%h/.local/share/multiwan-lab/current/venv/bin/python -B -m agent.transport
+NoNewPrivileges=yes
+Restart=on-failure
+RestartSec=3
+
+[Install]
+WantedBy=default.target

@@ -1,0 +1,39 @@
+services:
+  agent:
+    image: ${MW_IMAGE:-multiwan-web:lab}
+    build: .
+    environment:
+      MULTIWAN_MODE: demo
+      MULTIWAN_SOCKET: /srv/run/agent.sock
+    command: ["python","-m","agent.transport"]
+    network_mode: none
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    read_only: true
+    volumes: [rpc:/srv/run]
+    mem_limit: 192m
+    pids_limit: 48
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD","python","-c","import socket; s=socket.socket(socket.AF_UNIX); s.connect('/srv/run/agent.sock')"]
+      interval: 10s
+      timeout: 25s
+      start_period: 60s
+      retries: 6
+  web:
+    image: ${MW_IMAGE:-multiwan-web:lab}
+    environment:
+      MULTIWAN_SOCKET: /srv/run/agent.sock
+      MULTIWAN_KEY_DIR: /srv/keys
+    depends_on:
+      agent:
+        condition: service_healthy
+    volumes:
+      - rpc:/srv/run:ro
+      - keys:/srv/keys
+    mem_limit: 512m
+    cpus: 1.5
+    pids_limit: 96
+volumes:
+  rpc:
+  keys:

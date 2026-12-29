@@ -1,0 +1,8 @@
+[Unit]
+Description=Managed IPv6 action %i
+[Service]
+Type=oneshot
+TimeoutStartSec=240
+UMask=0077
+WorkingDirectory=%h/.local/share/multiwan-lab
+ExecStart=%h/.local/share/multiwan-lab/env-arm3/bin/python -B native_ipv6_action.py %i

@@ -1,0 +1,20 @@
+[Unit]
+Description=MultiWAN local lab UI
+Wants=multiwan-lab-agent.service
+After=multiwan-lab-agent.service
+
+[Service]
+WorkingDirectory=%h/.local/share/multiwan-lab/current
+Environment=MULTIWAN_MODE=demo
+Environment=MULTIWAN_SOCKET=%t/multiwan-lab/agent.sock
+Environment=MULTIWAN_DEMO_DIR=%h/.local/share/multiwan-lab/state
+Environment=MULTIWAN_KEY_DIR=%h/.config/multiwan-lab
+UMask=0077
+ExecStartPre=/usr/bin/timeout 15 /bin/sh -c 'until test -S "$MULTIWAN_SOCKET"; do sleep 1; done'
+ExecStart=%h/.local/share/multiwan-lab/current/venv/bin/python -B -m uvicorn app.main:create_demo_app --factory --host 127.0.0.1 --port 8085
+NoNewPrivileges=yes
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=default.target

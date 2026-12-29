@@ -1,0 +1,5 @@
+CREATE TABLE users(name TEXT PRIMARY KEY, digest TEXT NOT NULL, role TEXT NOT NULL CHECK(role IN ('admin','viewer')));
+CREATE TABLE preferences(id INTEGER PRIMARY KEY CHECK(id=1), data TEXT NOT NULL);
+INSERT INTO preferences VALUES(1,'{}');
+CREATE TABLE profiles(wan_id INTEGER PRIMARY KEY REFERENCES wans ON DELETE CASCADE, data TEXT NOT NULL);
+PRAGMA user_version=2;

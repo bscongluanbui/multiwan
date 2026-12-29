@@ -1,0 +1,26 @@
+<link rel="stylesheet" href="/static/lab.css">
+<div id="monitor" hidden><section class="panel">
+<h2>Giám sát · <span id="transport"></span></h2>
+<div class="grid"><label>WAN<select id="metricWan"><option value="0">Toàn bộ</option></select></label><label>Khoảng thời gian<select id="hours"><option value="1">1 giờ</option><option value="24">24 giờ</option><option value="168">7 ngày</option></select></label></div>
+<div class="grid" id="meters"></div><p>Tài nguyên môi trường web · Lưu lượng WAN giả lập, tổng hợp từng phút</p>
+<canvas id="chart" width="920" height="210" style="width:100%"></canvas><strong id="summary"></strong>
+</section></div>
+<div id="pool" hidden><section class="panel"><h2>IPv6 Manager · dữ liệu mẫu</h2>
+{% include 'ipv6.html' %}
+<div class="table-responsive"><table><thead><tr><th>WAN</th><th>Trạng thái</th><th>Số /64</th><th>Subnet</th><th>Nguồn mẫu</th><th>Hết hạn</th></tr></thead><tbody id="alloc"></tbody></table></div></section></div>
+<div id="policies" hidden><section class="panel"><h2>Hồ sơ PPPoE &amp; Proxy</h2>
+<p>Bí danh là tên hồ sơ trong ứng dụng, không phải tên đăng nhập. Chỉ nhập dữ liệu mẫu. WAN chưa gán và WAN mới dùng chung PPPoE chính.</p>
+<form id="credential"><div class="grid mt-3">
+<label>Loại<select id="kind"><option value="ppp">PPPoE</option><option value="proxy">Proxy</option></select></label>
+<label>Bí danh hồ sơ<input placeholder="VD: NhaMang01" id="alias" required maxlength="32" pattern="[a-zA-Z0-9_.\-]+"></label>
+<label><span id="loginLabel">Tên đăng nhập PPPoE</span><input id="pppUsername" placeholder="VD: demo@isp" maxlength="128" required autocomplete="off" autocapitalize="none" spellcheck="false"></label>
+<label><span id="passwordLabel">Mật khẩu PPPoE mẫu</span><input placeholder="Để trống nếu giữ mật khẩu cũ" id="secret" type="password" minlength="8" maxlength="128" autocomplete="new-password"></label>
+<label>Số WAN tối đa<input type="number" id="lineLimit" value="16" required min="1" max="16"></label></div>
+<label id="mainLabel" class="mb-3"><input type="checkbox" id="mainPPP" checked> Dùng làm PPPoE chính</label><button class="primary">Thêm / cập nhật</button></form><div id="refs"></div></section>
+<section class="panel"><h2>Proxy theo WAN</h2><p>Điều chỉnh giao thức, giới hạn và CIDR ở trang WAN. Chưa mở cổng thật.</p><div id="endpoints"></div><button id="txt">Tải TXT</button></section></div>
+<div id="logs" hidden><section class="panel"><h2>Nhật ký quản trị</h2>
+<div class="grid"><label>ID WAN (0 = tất cả)<input id="logWan" type="number" min="0" value="0"></label>
+<label>Mức<select id="level"><option value="">Tất cả</option><option>INFO</option><option>WARN</option><option>ERROR</option></select></label>
+<label>Trong vòng (giờ)<input id="logHours" type="number" min="1" max="720" value="24"></label></div>
+<button id="reloadLogs">Lọc</button> <button id="diag">Tải chẩn đoán</button>
+<div class="table-responsive mt-3"><table><thead><tr><th>Thời điểm</th><th>Mức</th><th>Người dùng</th><th>Tác vụ</th><th>WAN</th></tr></thead><tbody id="history"></tbody></table></div></section></div>

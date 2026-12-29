@@ -1,0 +1,9 @@
+[Unit]
+Description=MultiWAN session action %i
+[Service]
+Type=oneshot
+UMask=0077
+TimeoutStartSec=600
+Environment=LC_ALL=C
+WorkingDirectory=%h/.local/share/multiwan-lab
+ExecStart=%h/.local/share/multiwan-lab/env-arm3/bin/python -B native_line.py manage %i

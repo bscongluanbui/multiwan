@@ -1,0 +1,14 @@
+services:
+  web:
+    restart: unless-stopped
+    environment:
+      MULTIWAN_MODE: demo
+      MULTIWAN_DEMO_DIR: /srv/demo
+    command: ["uvicorn", "app.main:create_demo_app", "--factory", "--host", "0.0.0.0", "--port", "8080"]
+    volumes:
+      - simulation:/srv/demo
+    ports: !override
+      - "127.0.0.1:${MULTIWAN_PORT:-8085}:8080"
+volumes:
+  simulation:
+

@@ -1,0 +1,18 @@
+[Unit]
+Description=MultiWAN LAN HTTP proxy WAN 01
+After=network-online.target NetworkManager.service
+Wants=network-online.target
+[Service]
+Type=simple
+User=proxy
+Group=proxy
+RuntimeDirectory=mw-lan
+ExecStartPre=+/usr/local/sbin/mw-lan-route start
+ExecStart=/usr/sbin/squid -N -f /etc/squid/mw-lan.conf
+ExecStopPost=+/usr/local/sbin/mw-lan-route stop
+Restart=on-failure
+RestartSec=20
+NoNewPrivileges=yes
+PrivateTmp=yes
+[Install]
+WantedBy=multi-user.target

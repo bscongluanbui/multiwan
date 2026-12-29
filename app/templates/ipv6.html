@@ -1,0 +1,19 @@
+<form id="v6form" class="admin">
+<p>Chọn “Mỗi IP một subnet /64” để chia prefix đã cấp. Ví dụ /56 có 256 subnet /64 về lý thuyết; một /64 không thể tách thành hai /64. Đây là prefix giả lập.</p>
+<div class="grid mt-3">
+<label>WAN<select id="v6wan" required></select></label>
+<label>Prefix IPv6 mẫu<input id="v6prefix" placeholder="2001:db8:1::/56" required></label>
+<label>Chỉ số /64 đầu tiên<input type="number" id="v6index" min="0" max="65535" required></label>
+<label>Cách cấp địa chỉ<select id="v6layout"><option value="address">Nhiều IP trong một /64</option><option value="subnet">Mỗi IP một subnet /64</option></select></label>
+<label>Số địa chỉ IPv6 (1–64)<input id="v6count" type="number" min="1" max="64" required></label>
+<label>Giao thức<select id="v6protocol"><option value="both">HTTP + SOCKS5</option><option value="http">HTTP</option><option value="socks5">SOCKS5</option></select></label>
+<label><span id="v6portLabel">Port IPv6 bắt đầu</span><input type="number" id="v6port" required min="1024" max="65535"></label>
+<label id="v6socksField">Port SOCKS5 IPv6 đầu tiên<input type="number" id="v6socks" min="1024" max="65535" required></label>
+</div>
+<p id="v6hint" class="mb-3"></p>
+<div class="bar"><button type="button" id="v6preview">Xem trước</button><button class="primary">Lưu dải IPv6</button><button type="button" id="v6clear">Xóa dải</button></div>
+<p class="my-3">Mỗi IP mẫu có thể dùng cả HTTP và SOCKS5. Mỗi /64 cần nằm trong prefix được ủy quyền. Lưu sẽ thay các dải IPv6 cũ, bật IPv6 mô phỏng và chuyển WAN IPv4 sang Dual. Không mở cổng thật.</p>
+</form>
+<h2 id="rangeTitle">Cổng IPv6 đã lưu</h2>
+<div class="table-responsive mb-4"><table><thead><tr><th>WAN</th><th>Giao thức</th><th>Port IPv6</th><th>Địa chỉ mẫu</th><th>Subnet</th></tr></thead><tbody id="v6rows"></tbody></table></div>
+<h2>Trạng thái prefix</h2>

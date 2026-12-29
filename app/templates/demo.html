@@ -1,0 +1,33 @@
+<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MultiWAN Lab · Tổng quan</title><link rel="stylesheet" href="/static/bootstrap.min.css">
+<style>
+body{background:#f3f6fa;color:#172940;font:15px system-ui}header{background:#11253d;color:white}
+.wrap{max-width:1160px;margin:auto;padding:0 22px}header .wrap,.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header .wrap{height:72px}header b{font-size:21px;letter-spacing:-.6px}header svg{margin-right:10px}
+.tag{background:#ffdfa1;color:#624007;padding:6px 12px;border-radius:6px;font-size:12px;font-weight:700;letter-spacing:1px}
+h1{font-size:30px;font-weight:700;margin:0}h2{font-weight:650;font-size:18px;margin:0;padding:21px}
+small,p,th{color:#576980}p{margin:6px 0 0}main.wrap{padding-top:36px;padding-bottom:32px}
+section,article{border:1px solid #dae3ed;border-radius:15px;background:white;overflow:hidden;box-shadow:0 3px 6px #22334404}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:24px 0}
+article{padding:20px 24px;color:#51647b;font-weight:500}article strong{display:block;color:#162e4c;font-size:30px;margin-top:8px}
+article:first-child{background:#104f54;color:#ceefed}article:first-child strong{color:white}
+section{margin-bottom:20px}table{width:100%;white-space:nowrap}td,th{padding:17px 21px;border-top:1px solid #e8edf3}th{background:#f8fafc;font-size:13px}
+td:first-child{font-weight:600}td:last-child,th:last-child{text-align:right}code{color:#294967;font-size:14px}
+button{border:1px solid #ced9e4;border-radius:8px;padding:7px 12px;color:#22405e;background:white;font-weight:550;font-size:14px}
+button:hover{background:#eef4fb}button:disabled{opacity:.5}.primary{background:#09645f;color:white;border:0;padding:12px 20px}.primary:hover{background:#074f4b}
+.pill{font-size:13px;padding:6px 10px;border-radius:20px;background:#edf1f5;color:#49586d}.on{background:#dff7ef;color:#00634d}
+#jobs{display:flex;overflow:auto;padding:0 21px 22px;gap:12px}#jobs div{min-width:190px;border-left:3px solid #64bbae;padding-left:12px}small{display:block;margin-top:5px}
+dialog{border:0;border-radius:16px;padding:26px;width:min(400px,95vw)}dialog::backdrop{background:#14284077}
+@media(max-width:650px){.stats{gap:6px}article{font-size:12px;padding:13px 8px}article strong{font-size:21px}.wrap{padding:0 12px}h1{font-size:24px}td,th{padding:12px}}
+</style>
+<header><div class="wrap"><b><svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="#63e1cc" stroke-width="4" stroke-linecap="round"><path d="M4 22V11m8 16V5m8 18V9m8 10v-6"/></svg>MultiWAN</b><span class="tag">MÔ PHỎNG</span></div></header>
+{% include 'panels.html' %}<div class="bar"><div><h1>Tổng quan mạng</h1><p>Dữ liệu giả lập · Không kết nối mạng thật</p></div><button class="primary" id="add">＋ Thêm WAN</button></div>
+<div id="error" role="alert" class="text-danger"></div>
+<div class="stats"><article>WAN trực tuyến<strong id="online">—</strong></article><article>Proxy đang bật<strong id="proxy">—</strong></article><article>WAN đã tạo<strong id="total">—</strong></article></div>
+<section><div class="bar"><h2>Danh sách WAN</h2><small class="me-4" id="stamp"></small></div>
+<div id="tools"><input type="search" id="search" placeholder="Tìm WAN hoặc ID"><select id="sort"><option value="id">Theo ID</option><option value="name">Theo tên</option><option value="state">Trạng thái</option></select><button id="mask">Ẩn / hiện IP</button><button id="bulk" class="operate">Bật đã chọn</button><button id="halt" class="operate">Tắt đã chọn</button></div><div class="table-responsive"><table><thead><tr><th>Tên WAN</th><th>Trạng thái</th><th>HTTP · v4/v6</th><th>SOCKS5 · v4/v6</th><th>Thao tác</th></tr></thead><tbody id="rows"></tbody></table></div></section>
+<section><h2>Tác vụ gần đây</h2><div id="jobs"></div></section></div></div></main>
+<dialog id="details"><h2 id="detailTitle"></h2><p id="detailBody"></p><form method="dialog" class="mt-3"><button>Đóng</button></form></dialog>
+<dialog id="modal"><form id="form"><label for="label" class="fw-bold">Tên WAN mới</label><input class="form-control my-3" maxlength="36" id="label" placeholder="Để trống để tự đánh số"><div class="bar"><button type="button" id="cancel">Hủy</button><button class="primary">Tạo WAN</button></div></form></dialog>
+<script>const limit={{ limit }};</script><script src="/static/demo.js"></script><script src="/static/manage.js"></script><script src="/static/lab.js"></script><script src="/static/ipv6.js"></script><script src="/static/topology.js"></script></html>
+

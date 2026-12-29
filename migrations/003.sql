@@ -1,0 +1,11 @@
+ALTER TABLE users RENAME TO old_users;
+CREATE TABLE users(name TEXT PRIMARY KEY, digest TEXT NOT NULL, role TEXT NOT NULL CHECK(role IN ('admin','operator','viewer')));
+INSERT INTO users SELECT * FROM old_users;
+DROP TABLE old_users;
+CREATE TABLE audit(id INTEGER PRIMARY KEY, ts INTEGER NOT NULL DEFAULT(unixepoch()), actor TEXT, level TEXT, action TEXT, target INTEGER);
+CREATE INDEX audit_time ON audit(ts);
+CREATE TABLE traffic(bucket INTEGER, wid INTEGER, rx INTEGER, tx INTEGER, PRIMARY KEY(bucket,wid));
+CREATE TABLE vault(ref TEXT PRIMARY KEY, ciphertext BLOB NOT NULL);
+CREATE TABLE archives(id INTEGER PRIMARY KEY AUTOINCREMENT, ts INTEGER DEFAULT(unixepoch()), reason TEXT, digest TEXT, payload TEXT);
+ALTER TABLE jobs ADD COLUMN prior_enabled INTEGER DEFAULT 0;
+PRAGMA user_version=3;

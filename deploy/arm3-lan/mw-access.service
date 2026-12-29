@@ -1,0 +1,8 @@
+[Unit]
+Description=Validate and apply LAN proxy security
+[Service]
+Type=oneshot
+UMask=0077
+StandardInput=file:%h/.local/share/multiwan-lab/access.pending
+ExecStart=/usr/bin/sudo -n /usr/bin/python3 -I /usr/local/lib/mw-apply-acl.py
+TimeoutStartSec=70

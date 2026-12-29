@@ -1,0 +1,14 @@
+*
+!app/
+!app/**/*.py
+!app/*.py
+!requirements.runtime.lock
+!migrations/
+!migrations/*.sql
+!app/templates/
+!app/templates/*.html
+!app/static/
+!app/static/*.css
+!app/static/*.js
+!agent/
+!agent/*.py

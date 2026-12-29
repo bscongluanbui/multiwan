@@ -1,0 +1,13 @@
+[Unit]
+Description=MultiWAN Telegram Bot and WAN monitor
+After=network-online.target mw-native.service
+[Service]
+UMask=0077
+NoNewPrivileges=yes
+Environment=LC_ALL=C
+WorkingDirectory=%h/.local/share/multiwan-lab
+ExecStart=%h/.local/share/multiwan-lab/env-arm3/bin/python -B native_telegram.py
+Restart=on-failure
+RestartSec=5
+[Install]
+WantedBy=default.target
