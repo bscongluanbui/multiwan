@@ -2,16 +2,16 @@
 name: MultiWAN Native — Obsidian Catalog Pulse
 description: Matte-carbon catalog console with dual Dark/Light modes for operating 1–64 PPPoE WAN lines and mw-mux proxies offline.
 colors:
-  obsidian-ground: "#0b0c0f"
-  carbon-surface: "#13151a"
-  carbon-elevated: "#191c23"
-  carbon-hover: "#20242e"
-  rail-abyss: "#08090c"
-  hairline-dark: "#262a34"
-  hairline-dark-strong: "#394050"
-  chalk-ink: "#f1f2f5"
-  slate-muted: "#9aa2b2"
-  slate-subtle: "#7c8598"
+  obsidian-ground: "#0f1114"
+  carbon-surface: "#171a20"
+  carbon-elevated: "#1f232b"
+  carbon-hover: "#262b35"
+  rail-abyss: "#0c0e11"
+  hairline-dark: "#2a2f3a"
+  hairline-dark-strong: "#3c4352"
+  chalk-ink: "#eef0f4"
+  slate-muted: "#959ca9"
+  slate-subtle: "#6c7382"
   paper-ground: "#f1f2f5"
   paper-surface: "#ffffff"
   paper-elevated: "#f7f8fa"
@@ -20,17 +20,17 @@ colors:
   hairline-light-strong: "#b4bccb"
   graphite-ink: "#111318"
   graphite-muted: "#4b5563"
-  emerald-live: "#10b981"
-  emerald-live-ink: "#34d399"
+  emerald-live: "#4d9a72"
+  emerald-live-ink: "#7ecaa2"
   emerald-light: "#047857"
-  amber-pending: "#f59e0b"
-  amber-pending-ink: "#fbbf24"
+  amber-pending: "#cf933c"
+  amber-pending-ink: "#ebc071"
   amber-light: "#b45309"
-  red-fault: "#ef4444"
-  rose-fault-ink: "#fb7185"
+  red-fault: "#ce5656"
+  rose-fault-ink: "#f29696"
   red-light: "#c81e1e"
-  cobalt-tx: "#3b82f6"
-  cobalt-tx-ink: "#60a5fa"
+  cobalt-tx: "#5d86bc"
+  cobalt-tx-ink: "#7ea9e0"
   cobalt-light: "#1d4ed8"
 typography:
   page-title:
@@ -100,8 +100,8 @@ components:
     padding: "4px 9px"
     height: "28px"
   chip-live-dark:
-    backgroundColor: "rgba(16,185,129,.12)"
-    textColor: "{colors.emerald-live-ink}"
+    backgroundColor: "rgba(77,154,114,.11)"
+    textColor: "#d8ece1"
     rounded: "{rounded.xs}"
     padding: "3px 8px"
   card-dark:
@@ -115,13 +115,13 @@ components:
     rounded: "{rounded.md}"
     padding: "16px 18px"
   fleet-tile:
-    backgroundColor: "{colors.carbon-elevated}"
-    textColor: "{colors.chalk-ink}"
+    backgroundColor: "rgba(77,154,114,.21)"
+    textColor: "#90d8b2"
     rounded: "{rounded.xs}"
     padding: "0px"
     size: "28px"
   input-dark:
-    backgroundColor: "#0d0f14"
+    backgroundColor: "#12141a"
     textColor: "{colors.chalk-ink}"
     rounded: "{rounded.sm}"
     padding: "7px 10px"
@@ -141,7 +141,7 @@ Visual anti-references intentionally excluded: rounded-bubble SaaS cards, diffus
 
 **Key Characteristics:**
 - Zero external dependencies: 100% inline CSS, vanilla JS, system fonts, and uniform 1.75px-stroke inline SVG icons inside a single `scripts/native_web.html` file.
-- Dual-mode matte contrast: Dark obsidian (`#0b0c0f` ground, `#13151a` surfaces, `#f1f2f5` chalk ink) and Light archival paper (`#f1f2f5` ground, `#ffffff` surfaces, `#111318` graphite ink).
+- Dual-mode matte contrast: Dark Balanced NOC / Graphite Studio (`#0f1114` ground, `#171a20` surfaces, `#eef0f4` chalk ink) and Light archival paper (`#f1f2f5` ground, `#ffffff` surfaces, `#111318` graphite ink).
 - Signature Overview Telemetry Deck: 60/40 split combining a stacked hairline pulsar bandwidth chart (`#trafficChart`) with an interactive 1–64 numbered WAN status code strip (`#fleetStrip`) and inline instant decoder (`#fleetDecoder`).
 - Strict operational honesty and preservation of backend REST contracts, Vietnamese UI copy, `<form id="auth" class="card" hidden>`, and `scripts/render_native.py` placeholders.
 
@@ -149,27 +149,27 @@ Visual anti-references intentionally excluded: rounded-bubble SaaS cards, diffus
 High-contrast matte neutrals carry 90% of the viewport; saturated color is reserved exclusively for live telemetry traces, semantic state coding, and optional user-selected accent overrides.
 
 ### Primary & Brand
-- **Chalk Ink / Obsidian Brand** (`#f1f2f5` dark, `#111318` light): Default primary action buttons (`+ Thêm WAN`, `Lưu cấu hình`, `Đăng nhập`), active segmented indicators, text selection background, and focus outlines.
+- **Chalk Ink / Obsidian Brand** (`#eef0f4` dark, `#111318` light): Default primary action buttons (`+ Thêm WAN`, `Lưu cấu hình`, `Đăng nhập`), active segmented indicators, text selection background, and focus outlines.
 - **Six Optional Accent Palettes (`data-palette`)**:
-  - `obsidian` (default): Chalk/graphite monochrome controls with emerald RX and cobalt TX traces.
-  - `emerald`: `#10b981` dark / `#047857` light.
-  - `cobalt`: `#60a5fa` dark / `#1d4ed8` light.
-  - `cyan`: `#22d3ee` dark / `#0e7490` light.
-  - `amber`: `#f59e0b` dark / `#b45309` light.
-  - `rose`: `#fb7185` dark / `#be123c` light.
+  - `obsidian` (default): Chalk/graphite monochrome controls with muted sage RX (`#5db085`) and muted steel TX (`#74a2dc`) traces.
+  - `emerald`: `#5aa37d` dark / `#047857` light.
+  - `cobalt`: `#6c92c4` dark / `#1d4ed8` light.
+  - `cyan`: `#5399a8` dark / `#0e7490` light.
+  - `amber`: `#c48b3b` dark / `#b45309` light.
+  - `rose`: `#c46a7a` dark / `#be123c` light.
 
 ### Semantic Telemetry
-- **Emerald Live** (`#10b981` dark, `#047857` light, text `#34d399` dark): Connected PPPoE sessions, healthy `mw-mux` worker, live RX download trace, active port badges, and online fleet tiles.
-- **Cobalt TX** (`#3b82f6` dark, `#1d4ed8` light, text `#60a5fa` dark): Live TX upload trace, IPv6 `/128` prefix/allocation bars, and clickable proxy links.
-- **Amber Pending** (`#f59e0b` dark, `#b45309` light, text `#fbbf24` dark): Retrying or waiting PPPoE lines, unsaved configuration badges, and warning toasts.
-- **Red Fault** (`#ef4444` dark, `#c81e1e` light, text `#fb7185` dark): Failed PPPoE activations, destructive actions (`Xóa`, `Delete IPv6`), and faulted fleet tiles.
+- **Sage Live** (`#4d9a72` dark, `#047857` light, text `#7ecaa2` dark): Status dot and soft surface tint on healthy PPPoE/worker chips, active `:port` tags, FD progress fill, online fleet tiles (`#90d8b2` text on `rgba(77,154,114,.21)`), `WAN ONLINE` KPI (`#76c49a`), and live RX download trace (`#5db085`).
+- **Muted Steel TX** (`#5d86bc` dark, `#1d4ed8` light, text `#7ea9e0` dark): Live TX upload speed readout and trace (`#74a2dc`), IPv6 fill meter, and clickable `http://...` proxy links.
+- **Muted Amber Pending** (`#cf933c` dark, `#b45309` light, text `#ebc071` dark): Retrying or waiting PPPoE lines, `HẸN THỬ LẠI` KPI (`#e3b160`), unsaved configuration badges, and warning toasts.
+- **Clay Red Fault** (`#ce5656` dark, `#c81e1e` light, text `#f29696` dark): Failed PPPoE activations, destructive hover/confirm actions, and faulted fleet tiles.
 
 ### Neutral Surfaces & Hairlines
-- **Dark Mode**: Rail Abyss (`#08090c`), Obsidian Ground (`#0b0c0f`), Input Recess (`#0d0f14`), Carbon Surface (`#13151a`), Carbon Elevated (`#191c23`), Hover (`#20242e`), Hairline (`#262a34`), Strong Hairline (`#394050`).
+- **Dark Mode (Balanced NOC)**: Rail Abyss (`#0c0e11`), Graphite Ground (`#0f1114`), Input Recess (`#12141a`), Surface (`#171a20`), Elevated (`#1f232b`), Hover (`#262b35`), Hairline (`#2a2f3a`), Strong Hairline (`#3c4352`), subtle card top bevel (`#353c4a`).
 - **Light Mode**: Paper Ground (`#f1f2f5`), Paper Rail (`#fafbfc`), Paper Surface (`#ffffff`), Paper Elevated (`#f7f8fa`), Hover (`#ebedf2`), Hairline (`#d4d9e2`), Strong Hairline (`#b4bccb`).
 
 ### Named Rules
-**The Earned Color Rule.** Structural chrome stays strictly neutral; color enters only when it encodes live state (`on`, `wait`, `off`), chart direction (RX vs TX), IPv6 pool coverage, or an explicitly selected accent palette.
+**The Earned Color Rule.** Structural chrome, peak bandwidth, Tier 1 IPs/WAN names, Tier 3 metadata, and idle delete buttons stay calm matte neutral; selective muted color anchors operator focal points across online/fault/pending fleet tiles, active `:port` tags, clickable `http://...` proxy links, IPv6/FD meters, TX speed, and status KPIs so scannability stays effortless without neon glare.
 **The Zero-Shadow Hairline Rule.** Every card, input, chip, and panel is separated by a crisp 1px border (`--border` / `--border-strong`), reserving tight elevation shadows strictly for floating popovers, dialogs, and toast notifications.
 
 ## Typography
