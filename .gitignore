@@ -46,3 +46,10 @@ mw-performance.json
 # Local agent instructions and scratch notes
 AGENTS.md
 updategpt.md
+
+# Impeccable local reference images and runtime captures
+.impeccable/reference/
+.impeccable/review/
+.impeccable/mocks/
+.impeccable/questions/
+

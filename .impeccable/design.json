@@ -1,0 +1,266 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2027-01-01T13:25:00+07:00",
+  "title": "Design System: MultiWAN Native — Obsidian Catalog Pulse",
+  "extensions": {
+    "colorMeta": {
+      "obsidian-ground": {
+        "role": "neutral",
+        "displayName": "Obsidian Ground",
+        "canonical": "#0b0c0f",
+        "tonalRamp": [
+          "#050608",
+          "#08090c",
+          "#0b0c0f",
+          "#13151a",
+          "#191c23",
+          "#262a34",
+          "#555d70",
+          "#f1f2f5"
+        ]
+      },
+      "carbon-surface": {
+        "role": "neutral",
+        "displayName": "Carbon Surface",
+        "canonical": "#13151a",
+        "tonalRamp": [
+          "#08090c",
+          "#0d0f14",
+          "#13151a",
+          "#191c23",
+          "#20242e",
+          "#394050",
+          "#7c8598",
+          "#e5e8ee"
+        ]
+      },
+      "chalk-ink": {
+        "role": "primary",
+        "displayName": "Chalk Ink",
+        "canonical": "#f1f2f5",
+        "tonalRamp": [
+          "#111318",
+          "#262a34",
+          "#4b5563",
+          "#7c8598",
+          "#b4bccb",
+          "#d4d9e2",
+          "#e5e8ee",
+          "#f7f8fa"
+        ]
+      },
+      "emerald-live": {
+        "role": "secondary",
+        "displayName": "Emerald Live",
+        "canonical": "#10b981",
+        "tonalRamp": [
+          "#042016",
+          "#064e3b",
+          "#047857",
+          "#059669",
+          "#10b981",
+          "#34d399",
+          "#6ee7b7",
+          "#e6f6ee"
+        ]
+      },
+      "cobalt-tx": {
+        "role": "tertiary",
+        "displayName": "Cobalt TX",
+        "canonical": "#3b82f6",
+        "tonalRamp": [
+          "#08162e",
+          "#1e3a8a",
+          "#1d4ed8",
+          "#2563eb",
+          "#3b82f6",
+          "#60a5fa",
+          "#93c5fd",
+          "#e0ecff"
+        ]
+      },
+      "amber-pending": {
+        "role": "secondary",
+        "displayName": "Amber Pending",
+        "canonical": "#f59e0b",
+        "tonalRamp": [
+          "#241402",
+          "#78350f",
+          "#92400e",
+          "#b45309",
+          "#f59e0b",
+          "#fbbf24",
+          "#fcd34d",
+          "#fef3c7"
+        ]
+      },
+      "red-fault": {
+        "role": "secondary",
+        "displayName": "Red Fault",
+        "canonical": "#ef4444",
+        "tonalRamp": [
+          "#2f0711",
+          "#7f1d1d",
+          "#991b1b",
+          "#c81e1e",
+          "#ef4444",
+          "#f87171",
+          "#fb7185",
+          "#fee2e2"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "page-title": {
+        "displayName": "Page Title",
+        "purpose": "Topbar view headings across all 7 tabs."
+      },
+      "section-heading": {
+        "displayName": "Section Heading",
+        "purpose": "Card and table section headers."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Default Vietnamese operational copy and controls."
+      },
+      "speed-readout": {
+        "displayName": "Speed Readout",
+        "purpose": "Aggregate RX/TX Mbps numerals inside the telemetry deck."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Uppercase compact metric labels and column headers (>=11px)."
+      },
+      "mono-data": {
+        "displayName": "Mono Data",
+        "purpose": "IPs, ports, MACs, CIDRs, timestamps, and counters."
+      }
+    },
+    "shadows": [
+      {
+        "name": "popover-light",
+        "value": "0 6px 18px rgba(17,19,24,.14)",
+        "purpose": "Floating theme popover, dialogs, and toast notifications in Light mode."
+      },
+      {
+        "name": "popover-dark",
+        "value": "0 8px 20px rgba(0,0,0,.48)",
+        "purpose": "Floating theme popover, dialogs, and toast notifications in Dark mode."
+      }
+    ],
+    "motion": [
+      {
+        "name": "pulse-dot",
+        "value": "pulseDot 2.2s ease-in-out infinite",
+        "purpose": "Subtle opacity heartbeat on active mw-mux worker status dot (disabled under prefers-reduced-motion)."
+      },
+      {
+        "name": "toast-in",
+        "value": "toastIn 0.18s ease-out",
+        "purpose": "Compact upward entrance for operational feedback toasts."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "wide",
+        "value": "1240px"
+      },
+      {
+        "name": "tablet",
+        "value": "1020px"
+      },
+      {
+        "name": "compact",
+        "value": "850px"
+      },
+      {
+        "name": "mobile",
+        "value": "520px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button (Dark)",
+      "kind": "button",
+      "refersTo": "button-primary-dark",
+      "description": "High-contrast chalk-on-obsidian action for primary workflows like Adding a WAN or Saving.",
+      "html": "<button class=\"ds-btn-primary\">+ Thêm WAN</button>",
+      "css": ".ds-btn-primary { display:inline-flex; align-items:center; gap:6px; height:34px; padding:6px 12px; border:1px solid #f1f2f5; border-radius:3px; background:#f1f2f5; color:#0b0c0f; font:600 12.5px/1 'Segoe UI',system-ui,sans-serif; cursor:pointer; } .ds-btn-primary:hover { background:#d8dbe3; border-color:#d8dbe3; } .ds-btn-primary:focus-visible { outline:2px solid #f1f2f5; outline-offset:2px; }"
+    },
+    {
+      "name": "Secondary Action Button",
+      "kind": "button",
+      "refersTo": "button-secondary-dark",
+      "description": "Compact hairline-bordered row action (Stop, Retry, Hẹn thử lại).",
+      "html": "<button class=\"ds-btn-sm\">Retry</button>",
+      "css": ".ds-btn-sm { display:inline-flex; align-items:center; justify-content:center; height:28px; padding:4px 9px; border:1px solid #262a34; border-radius:3px; background:#191c23; color:#f1f2f5; font:600 12px/1 'Segoe UI',system-ui,sans-serif; cursor:pointer; } .ds-btn-sm:hover { background:#20242e; border-color:#394050; }"
+    },
+    {
+      "name": "Live Status Chip",
+      "kind": "chip",
+      "refersTo": "chip-live-dark",
+      "description": "Paired dot + text indicator for connected PPPoE lines and active workers.",
+      "html": "<span class=\"ds-chip-good\"><span class=\"ds-dot\"></span>Đã kết nối</span>",
+      "css": ".ds-chip-good { display:inline-flex; align-items:center; gap:6px; padding:3px 8px; border-radius:2px; border:1px solid rgba(16,185,129,.35); background:rgba(16,185,129,.12); color:#34d399; font:600 11.5px/1.2 'Segoe UI',system-ui,sans-serif; } .ds-dot { width:6px; height:6px; border-radius:50%; background:currentColor; }"
+    },
+    {
+      "name": "WAN Fleet Code Tile",
+      "kind": "custom",
+      "refersTo": "fleet-tile",
+      "description": "Signature 1–64 numbered industrial status block driving the instant inline decoder.",
+      "html": "<div class=\"ds-fleet\"><button class=\"ds-tile ds-on ds-sel\">01</button><button class=\"ds-tile ds-err\">04</button><button class=\"ds-tile ds-wait\">19</button><button class=\"ds-tile\">20</button></div>",
+      "css": ".ds-fleet { display:flex; gap:4px; } .ds-tile { width:28px; height:28px; border-radius:2px; border:1px solid #262a34; background:#191c23; color:#9aa2b2; font:700 11px/1 'Cascadia Mono',Consolas,monospace; cursor:pointer; } .ds-on { background:#10b981; border-color:#10b981; color:#042016; } .ds-err { background:#ef4444; border-color:#ef4444; color:#2f0711; } .ds-wait { background:#f59e0b; border-color:#f59e0b; color:#241402; } .ds-sel { outline:2px solid #f1f2f5; outline-offset:1px; }"
+    },
+    {
+      "name": "Mono Input",
+      "kind": "input",
+      "refersTo": "input-dark",
+      "description": "Recessed hairline input for ports, CIDR ranges, searches, and credentials.",
+      "html": "<input class=\"ds-input\" placeholder=\"Tìm WAN, IP, MAC, PPPoE…\">",
+      "css": ".ds-input { width:260px; height:36px; padding:7px 10px; border:1px solid #262a34; border-radius:3px; background:#0d0f14; color:#f1f2f5; font:400 13px/1.4 'Segoe UI',system-ui,sans-serif; } .ds-input:focus { outline:2px solid #f1f2f5; outline-offset:-1px; border-color:#f1f2f5; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Matte-Carbon Catalog Console",
+    "overview": "MultiWAN Native replaces glowing blue-navy SaaS dashboard tropes with an industrial, zero-CDN catalog console built for managing 1 to 64 PPPoE WAN lines on Linux and Armbian hardware. Every surface favors crisp 1px structural hairlines, flat matte tonal steps, and zero-noise high-contrast typography so operators can read fleet status, live mw-mux throughput, and IPv4/IPv6 /128 proxy allocations in under two seconds.\n\nBoth Dark Mode (default, matte carbon obsidian) and Light Mode (archival off-white paper) are first-class citizens toggleable in one click from the topbar (#quickModeBtn), the login screen (#authModeBtn), the sidebar theme popover, or Settings. Six optional accent palettes (obsidian default, emerald, cobalt, cyan, amber, rose) persist locally via localStorage (mwMode, mwPalette).\n\nVisual anti-references intentionally excluded: rounded-bubble SaaS cards, diffuse colored glow shadows, gradient headings, kicker/eyebrow labels above headings, numbered navigation prefixes (01 / 02), one-sided accent bars on rounded boxes, and nested card frames.",
+    "keyCharacteristics": [
+      "Zero external dependencies: 100% inline CSS, vanilla JS, system fonts, and uniform 1.75px-stroke inline SVG icons inside a single scripts/native_web.html file.",
+      "Dual-mode matte contrast: Dark obsidian (#0b0c0f ground, #13151a surfaces, #f1f2f5 chalk ink) and Light archival paper (#f1f2f5 ground, #ffffff surfaces, #111318 graphite ink).",
+      "Signature Overview Telemetry Deck: 60/40 split combining a stacked hairline pulsar bandwidth chart (#trafficChart) with an interactive 1–64 numbered WAN status code strip (#fleetStrip) and inline instant decoder (#fleetDecoder).",
+      "Strict operational honesty and preservation of backend REST contracts, Vietnamese UI copy, <form id=\"auth\" class=\"card\" hidden>, and scripts/render_native.py placeholders."
+    ],
+    "rules": [
+      {
+        "name": "The Earned Color Rule",
+        "body": "Structural chrome stays strictly neutral; color enters only when it encodes live state (on, wait, off), chart direction (RX vs TX), IPv6 pool coverage, or an explicitly selected accent palette.",
+        "section": "colors"
+      },
+      {
+        "name": "The Zero-Shadow Hairline Rule",
+        "body": "Every card, input, chip, and panel is separated by a crisp 1px border (--border / --border-strong), reserving tight elevation shadows strictly for floating popovers, dialogs, and toast notifications.",
+        "section": "colors"
+      }
+    ],
+    "dos": [
+      "Do keep scripts/native_web.html 100% self-contained offline (zero CDN fonts, scripts, icons, or external stylesheets).",
+      "Do preserve literal <form id=\"auth\" class=\"card\" hidden> and every scripts/render_native.py placeholder (eth1, 192.168.31.93, 192.168.31.0/24, 192.168.1.0/24, 192.168.1.3, 192.168.31.10).",
+      "Do use font-variant-numeric: tabular-nums and --font-mono for all IPs, ports, Mbps readings, MACs, CIDRs, FD counts, and fleet indices.",
+      "Do verify every UI change in both Dark (.dark) and Light (:root) modes and at mobile 390×844 using real viewport emulation.",
+      "Do pair every status color with explicit Vietnamese text or icon so operators never rely on color alone.",
+      "Do keep functional typography at or above 11px and contrast ratios at or above WCAG AA (4.5:1)."
+    ],
+    "donts": [
+      "Don't add eyebrow/kicker labels above headings, numbered prefixes on navigation tabs, or one-sided colored border bars on rounded boxes.",
+      "Don't nest bordered cards inside cards with heavy elevation shadows; use subtle flat surface tints (--surface-2, --input-bg) and 1px hairlines.",
+      "Don't repeat literal measurement units (like \"Mbps\") across every metric inside the same telemetry card; state the unit once cleanly in the label or scale.",
+      "Don't modify backend API contracts, DOM IDs, or Vietnamese form labels when refining layout or styling.",
+      "Don't drop wide diffuse shadows onto hairline-bordered panels; keep overlay shadows tight (0 8px 20px rgba(0,0,0,.48) dark / 0 6px 18px rgba(17,19,24,.14) light)."
+    ]
+  },
+  "designMdFingerprint": {
+    "algorithm": "sha256",
+    "normalization": "lf-v1",
+    "digest": "86ac7088794dc14bea02c468bad76040b34cb5760667535101a5d448fab28e33"
+  }
+}
